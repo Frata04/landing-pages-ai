@@ -1,0 +1,428 @@
+<style>
+@font-face{font-family:DcManrope;src:url(/mx/fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:DcManrope;src:url(/mx/fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:DcManrope;src:url(/mx/fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+.dc{--ink:#1E1624;--night:#140E19;--gold:#C9A227;--gold-hi:#F0D77E;--gold-deep:#8A6A0A;--cream:#FBF4E4;--paper:#FFFDF8;--card:#FBF7EE;--mute:#4E4655;--mute-d:#D6CDDA;--line:rgba(30,22,36,.12);--ok:#1F8A54;--err:#B3261E;--sans:DcManrope,Manrope,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light;background:var(--paper);color:var(--ink);font:500 19px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (min-width:760px){.dc{font-size:20px}}
+.dc *,.dc *::before,.dc *::after{box-sizing:border-box}
+.dc [hidden]{display:none!important}
+.dc h1,.dc h2,.dc h3,.dc p{margin:0}
+.dc ul,.dc ol{margin:0;padding:0;list-style:none}
+.dc img,.dc video{max-width:none}
+.dc button{font:inherit;color:inherit}
+.dc .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.dc :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dc .num{font-variant-numeric:lining-nums tabular-nums}
+.dc .dc-wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.dc .dc-narrow{max-width:780px}
+.dc .g{color:var(--gold-hi)}
+.dc .gd{color:var(--gold-deep)}
+.dc .dc-band{padding:clamp(34px,5.5vw,60px) 0}
+.dc .dc-dark{background:radial-gradient(800px 460px at 70% 0%,rgba(227,195,90,.2),transparent 70%),radial-gradient(600px 400px at 0% 100%,rgba(227,195,90,.1),transparent 70%),var(--night);color:#FBF6EE}
+.dc .dc-cream{background:var(--cream)}
+.dc .dc-eye{display:inline-block;padding:7px 14px;border-radius:99px;background:#FFF0C2;color:var(--gold-deep);font:800 14px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.dc .dc-dark .dc-eye{background:rgba(240,215,126,.14);color:var(--gold-hi)}
+.dc .dc-head{display:grid;gap:12px;justify-items:center;text-align:center;margin-bottom:clamp(20px,3vw,32px)}
+.dc .dc-h2{font:800 clamp(34px,6vw,54px)/1.08 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.dc .dc-sub{font-size:clamp(19px,2.4vw,22px);line-height:1.5;color:var(--mute);text-wrap:balance}
+.dc .dc-dark .dc-sub{color:var(--mute-d)}
+/* bottone oro */
+.dc .dc-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:68px;padding:0 30px;border:0;border-radius:18px;cursor:pointer;background:linear-gradient(180deg,#F2DC86 0%,#D9B743 55%,#C29E25 100%);color:var(--ink);font:800 20px/1.15 var(--sans);text-decoration:none;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px -16px rgba(201,162,39,.95);transition:transform .25s var(--ease)}
+.dc .dc-cta:hover{transform:translateY(-2px)}
+.dc .dc-cta::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:dc-luce 4s 1.2s ease-in-out infinite}
+@keyframes dc-luce{0%{left:-40%}35%,100%{left:130%}}
+.dc .dc-cta .ic{width:24px;height:24px;stroke-width:3}
+@media (max-width:420px){.dc .dc-cta{font-size:18px;padding:0 16px;gap:6px}}
+.dc .dc-ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font:700 16.5px/1.3 var(--sans)}
+.dc .dc-ticks li{display:inline-flex;align-items:center;gap:6px}
+.dc .dc-ticks svg{width:20px;height:20px;color:var(--ok);stroke-width:3.2}
+.dc .dc-dark .dc-ticks svg{color:var(--gold-hi)}
+/* barra in alto + nav */
+.dc .dc-topbar{background:linear-gradient(90deg,#8A6A0A,#C9A227,#8A6A0A);color:var(--ink);font:800 15px/1.35 var(--sans);text-align:center;padding:10px 14px;letter-spacing:.01em}
+.dc .dc-nav{position:relative;z-index:5;background:var(--night);border-bottom:1px solid rgba(240,215,126,.18)}
+.dc .dc-nav-in{display:flex;align-items:center;gap:12px;min-height:62px}
+.dc .dc-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#FBF6EE;font:800 14px/1 var(--sans);letter-spacing:.2em}
+.dc .dc-logo svg{width:32px;height:32px;color:var(--gold-hi)}
+.dc .dc-sp{flex:1}
+.dc .dc-wa{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#25D366;color:#05220F;text-decoration:none;flex:none}
+.dc .dc-wa svg{width:24px;height:24px;fill:currentColor}
+.dc .dc-nav .dc-cta{min-height:46px;padding:0 18px;font-size:16px;border-radius:12px;box-shadow:none}
+.dc .dc-nav .dc-cta::after{display:none}
+@media (max-width:640px){.dc .dc-nav .dc-cta{display:none}.dc .dc-logo{font-size:12.5px}}
+/* hero */
+.dc .dc-hero{padding:clamp(22px,4vw,56px) 0 clamp(30px,5vw,64px)}
+.dc .dc-hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pill vid" "h1 vid" "quiz vid" "sub vid" "ticks vid";column-gap:clamp(30px,5vw,64px);row-gap:18px;align-items:center;align-content:center}
+.dc .dc-pill{grid-area:pill;justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:99px;background:rgba(240,215,126,.12);box-shadow:inset 0 0 0 1.5px rgba(240,215,126,.5);font:800 15px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-hi)}
+.dc .dc-pill i{position:relative;width:12px;height:12px;border-radius:50%;background:#3DDC84;flex:none}
+.dc .dc-pill i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #3DDC84;opacity:0;animation:dc-ping 1.8s ease-out infinite}
+@keyframes dc-ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.dc .dc-h1{grid-area:h1;font:800 clamp(40px,6vw,70px)/1.04 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.dc .dc-h1 span{display:block;padding-bottom:.1em;margin-bottom:-.1em;background:linear-gradient(180deg,#FBE9A6,#E3C35A 60%,#C9A227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dc .dc-hsub{grid-area:sub;font:700 clamp(19px,2.3vw,22px)/1.4 var(--sans);color:#EFE8F2;text-wrap:balance}
+.dc .dc-hsub b{color:var(--gold-hi)}
+.dc .dc-hq{grid-area:quiz;width:100%;max-width:540px}
+.dc .dc-hero .dc-ticks{grid-area:ticks;justify-content:flex-start;color:#EFE8F2}
+/* telefono col video */
+.dc .dc-vid{grid-area:vid;position:relative;justify-self:center;width:clamp(250px,26vw,330px)}
+.dc .dc-phone{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #0B080E,0 0 0 9.5px rgba(240,215,126,.55),0 40px 80px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(227,195,90,.45)}
+.dc .dc-phone video{display:block;width:100%;height:100%;object-fit:cover}
+.dc .dc-audio{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:99px;cursor:pointer;background:rgba(20,14,25,.82);color:#fff;font:800 15px/1 var(--sans);white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(240,215,126,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dc .dc-audio svg{width:20px;height:20px;stroke-width:2.6;color:var(--gold-hi)}
+.dc .dc-sticker{position:absolute;z-index:2;top:-18px;right:-22px;width:108px;height:108px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#FFF3C4,#E9C95B 45%,#B58E1E);color:var(--ink);transform:rotate(10deg);box-shadow:0 18px 34px -14px rgba(0,0,0,.8),inset 0 0 0 3px rgba(255,255,255,.35)}
+.dc .dc-sticker b{font:900 34px/1 var(--sans);letter-spacing:-.04em}
+.dc .dc-sticker small{font:800 11.5px/1.15 var(--sans);text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:860px){
+  .dc .dc-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"h1" "vid" "quiz" "sub" "ticks";justify-items:center;text-align:center;row-gap:16px}
+  .dc .dc-pill{display:none}
+  .dc .dc-h1{font-size:clamp(36px,10.2vw,54px)}
+  .dc .dc-hq{max-width:520px}
+  .dc .dc-hero .dc-ticks{justify-content:center}
+  .dc .dc-vid{width:min(47vw,260px);margin:2px 0 4px}
+  .dc .dc-phone{border-radius:28px;box-shadow:0 0 0 6px #0B080E,0 0 0 7.5px rgba(240,215,126,.55),0 30px 60px -26px rgba(0,0,0,.9),0 0 70px -20px rgba(227,195,90,.45)}
+  .dc .dc-sticker{width:88px;height:88px;top:-12px;right:-40px}
+  .dc .dc-sticker b{font-size:28px}
+  .dc .dc-sticker small{font-size:10px}
+  .dc .dc-audio{font-size:13.5px;padding:9px 14px;bottom:12px}
+}
+/* offerta */
+.dc .dc-offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dc .dc-tile{display:grid;gap:6px;justify-items:center;align-content:start;text-align:center;padding:26px 14px 22px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.45),0 24px 44px -36px rgba(60,40,10,.6)}
+.dc .dc-tile b{font:900 clamp(52px,7vw,76px)/1 var(--sans);letter-spacing:-.04em;color:var(--gold-deep)}
+.dc .dc-tile span{font:800 clamp(17px,2.2vw,20px)/1.25 var(--sans)}
+.dc .dc-tile small{font:600 15.5px/1.35 var(--sans);color:var(--mute)}
+.dc .dc-tile.hot{background:var(--ink);color:#FBF6EE;box-shadow:inset 0 0 0 2px rgba(240,215,126,.7),0 30px 50px -30px rgba(30,22,36,.8)}
+.dc .dc-tile.hot b{color:var(--gold-hi)}
+.dc .dc-tile.hot small{color:var(--mute-d)}
+.dc .dc-seats{display:flex;gap:8px;margin-top:4px}
+.dc .dc-seats i{width:30px;height:30px;border-radius:9px;background:linear-gradient(180deg,#F2DC86,#C9A227);box-shadow:0 6px 14px -6px rgba(201,162,39,.9)}
+@media (max-width:640px){.dc .dc-offer{grid-template-columns:minmax(0,1fr)}.dc .dc-tile{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;padding:18px 20px;align-items:center}.dc .dc-tile b{grid-row:span 2;min-width:3.1ch;text-align:center}.dc .dc-tile .dc-seats{display:none}}
+.dc .dc-clock{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin-top:18px;padding:16px 20px;border-radius:20px;background:var(--ink);color:#FBF6EE;font:700 18px/1.3 var(--sans);text-align:center}
+.dc .dc-clock b{color:var(--gold-hi);font-weight:900}
+.dc .dc-clock .dc-cd{display:inline-flex;gap:6px}
+.dc .dc-clock .dc-cd span{display:grid;justify-items:center;min-width:58px;padding:6px 8px;border-radius:12px;background:rgba(240,215,126,.12);box-shadow:inset 0 0 0 1px rgba(240,215,126,.4)}
+.dc .dc-clock .dc-cd b{font:900 24px/1.05 var(--sans)}
+.dc .dc-clock .dc-cd small{font:700 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--mute-d)}
+.dc .dc-jan{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#FFF6DA,#FFFBF0);box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.5)}
+.dc .dc-jan svg{width:30px;height:30px;color:var(--gold-deep);stroke-width:2.2}
+.dc .dc-jan p{font:600 18px/1.45 var(--sans)}
+.dc .dc-jan b{color:var(--gold-deep)}
+.dc .dc-box{display:grid;gap:12px;justify-items:center;margin-top:clamp(22px,3vw,30px)}
+.dc .dc-box .dc-cta{width:100%;max-width:520px}
+/* al resto pensiamo noi */
+.dc .dc-you{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.dc .dc-tag{flex:none;padding:6px 12px;border-radius:99px;font:800 13px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.dc .dc-tag.tu{background:#FFF0C2;color:var(--gold-deep)}
+.dc .dc-tag.noi{background:var(--ink);color:var(--gold-hi)}
+.dc .dc-you h3{font:800 clamp(20px,3vw,24px)/1.3 var(--sans)}
+.dc .dc-we{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.dc .dc-we li{display:grid;gap:10px;justify-items:center;text-align:center;padding:22px 12px;border-radius:22px;background:var(--ink);color:#FBF6EE}
+.dc .dc-we svg{width:34px;height:34px;color:var(--gold-hi);stroke-width:2}
+.dc .dc-we b{font:800 19px/1.25 var(--sans)}
+.dc .dc-we small{font:600 15px/1.35 var(--sans);color:var(--mute-d)}
+@media (max-width:640px){.dc .dc-we{grid-template-columns:minmax(0,1fr)}.dc .dc-we li{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:14px;padding:16px 18px;align-items:center}.dc .dc-we svg{grid-row:span 2}}
+.dc .dc-phone-line{margin-top:10px}
+/* garanzia */
+.dc .dc-guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center;padding:clamp(22px,4vw,36px);border-radius:28px;background:linear-gradient(160deg,rgba(240,215,126,.16),rgba(201,162,39,.04));box-shadow:inset 0 0 0 1.5px rgba(240,215,126,.55)}
+.dc .dc-shield{width:clamp(78px,12vw,110px);height:clamp(78px,12vw,110px);border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F2DC86,#C9A227);color:var(--ink)}
+.dc .dc-shield svg{width:55%;height:55%;stroke-width:2.2}
+.dc .dc-guar h2{font:800 clamp(28px,4.6vw,42px)/1.12 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.dc .dc-guar p{margin-top:8px;font:600 clamp(18px,2.3vw,21px)/1.45 var(--sans);color:var(--mute-d)}
+.dc .dc-guar p b{color:var(--gold-hi)}
+@media (max-width:560px){.dc .dc-guar{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.dc .dc-excl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;font:800 clamp(19px,2.6vw,22px)/1.35 var(--sans);text-align:center;text-wrap:balance}
+.dc .dc-excl svg{width:26px;height:26px;color:var(--gold-hi);stroke-width:2.4}
+/* prova */
+.dc .dc-greview{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line),0 12px 28px -18px rgba(30,22,36,.55);font:600 16.5px/1.2 var(--sans);white-space:nowrap}
+.dc .dc-greview .gl{font:800 19px/1 Arial,Helvetica,sans-serif;letter-spacing:-.02em}
+.dc .dc-greview .gl i{font-style:normal}
+.dc .dc-greview .st{color:#F4B400;letter-spacing:2px;font-size:18px;line-height:1}
+.dc .dc-greview b{font-weight:800}
+.dc .dc-testi{margin:18px auto 0;max-width:620px;padding:22px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.45),0 30px 60px -40px rgba(30,22,36,.6);display:grid;gap:12px;text-align:left}
+.dc .dc-testi .t-st{color:#F4B400;font-size:22px;letter-spacing:2px;line-height:1}
+.dc .dc-testi blockquote{margin:0;font:700 clamp(20px,3.2vw,23px)/1.4 var(--sans)}
+.dc .dc-testi blockquote b{color:var(--gold-deep)}
+.dc .dc-testi figcaption{display:flex;align-items:center;gap:12px}
+.dc .dc-testi img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 8%;box-shadow:0 0 0 3px var(--gold);background:#F3EEE6}
+.dc .dc-testi figcaption b{display:block;font:800 18px/1.2 var(--sans)}
+.dc .dc-testi figcaption span{font-size:15.5px;line-height:1.35;color:var(--mute)}
+.dc .dc-testi figcaption i{font-style:normal;color:var(--ok);font-weight:800}
+/* domande */
+.dc .dc-qs{display:grid;gap:10px}
+.dc details{border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.dc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;font:800 20px/1.3 var(--sans)}
+.dc summary::-webkit-details-marker{display:none}
+.dc summary::after{content:"+";flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold-hi);font:700 24px/1 var(--sans)}
+.dc details[open] summary::after{content:"–"}
+.dc details p{padding:0 22px 22px;font-size:18.5px;line-height:1.55;color:var(--mute)}
+/* quiz provincia */
+.dc .dc-qz{display:grid;gap:14px;padding:clamp(18px,3vw,24px);border-radius:26px;background:#fff;color:var(--ink);text-align:left;box-shadow:inset 0 0 0 2px rgba(201,162,39,.6),0 40px 80px -46px rgba(0,0,0,.75)}
+.dc .dc-qz>div{display:grid;gap:12px;min-width:0}
+.dc .qz-t{font:800 clamp(19px,2.4vw,22px)/1.3 var(--sans)}
+.dc .in.sel{position:relative}
+.dc .in.sel::after{content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.dc .in select{flex:1;min-width:0;width:100%;height:60px;border:0;background:none;outline:none;padding:0 46px 0 16px;font:700 19px/1 var(--sans);color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+.dc .in select:invalid,.dc .in select.vuoto{color:#8E8596;font-weight:600}
+.dc .qz-check,.dc .dc-qz .dc-go{width:100%}
+.dc .qz-wait{display:flex!important;align-items:center;justify-content:center;gap:12px;min-height:150px;font:800 20px/1.3 var(--sans);text-align:center}
+.dc .qz-wait[hidden]{display:none!important}
+.dc .qz-spin{width:30px;height:30px;border-radius:50%;border:4px solid #F1E6C2;border-top-color:var(--gold);animation:dc-giro .8s linear infinite;flex:none}
+@keyframes dc-giro{to{transform:rotate(360deg)}}
+.dc .qz-res{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;font:600 16.5px/1.4 var(--sans);color:var(--mute)}
+.dc .qz-res b{display:block;font:900 clamp(23px,3.4vw,28px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink);margin-bottom:2px}
+.dc .qz-res.ok{background:#E7F6EE;box-shadow:inset 0 0 0 1.5px rgba(31,138,84,.45)}
+.dc .qz-res.ok b{color:#16703F}
+.dc .qz-res.no{background:#FFF6DA;box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.5)}
+.dc .qz-ico{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;animation:dc-pop .5s var(--ease)}
+.dc .qz-res.no .qz-ico{background:var(--gold);color:var(--ink)}
+.dc .qz-ico svg{width:26px;height:26px;stroke-width:3.2}
+@keyframes dc-pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.dc .qz-back{justify-self:center;background:none;border:0;padding:6px 10px;cursor:pointer;font:700 15px/1 var(--sans);color:var(--mute);text-decoration:underline}
+.dc .dc-qbox{max-width:620px;margin:0 auto}
+.dc .dc-alt{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;font:700 15.5px/1 var(--sans);color:var(--mute-d)}
+.dc .dc-alt a{display:inline-flex;align-items:center;gap:7px;color:#4BE38A;text-decoration:none;font-size:17px}
+.dc .dc-alt svg{width:22px;height:22px;fill:currentColor}
+/* offerta nuova */
+.dc .dc-deal{border-radius:28px;background:#fff;box-shadow:inset 0 0 0 2px rgba(201,162,39,.55),0 30px 60px -40px rgba(60,40,10,.6);overflow:hidden}
+.dc .dc-deal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:clamp(20px,3.4vw,28px);background:var(--ink);color:#FBF6EE}
+.dc .dc-price{display:grid;gap:2px}
+.dc .dc-price b{font:900 clamp(60px,10vw,92px)/.95 var(--sans);letter-spacing:-.045em;background:linear-gradient(180deg,#FBE9A6,#E3C35A 60%,#C9A227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dc .dc-price span{font:800 clamp(18px,2.4vw,21px)/1.2 var(--sans)}
+.dc .dc-left{display:grid;gap:8px;justify-items:start;font:700 18px/1.3 var(--sans);color:var(--mute-d)}
+.dc .dc-left b{color:var(--gold-hi);font-weight:900}
+.dc .dc-incl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:clamp(18px,3vw,26px)}
+.dc .dc-incl li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--card)}
+.dc .dc-incl li svg{width:26px;height:26px;color:var(--ok);stroke-width:3;margin-top:1px}
+.dc .dc-incl li span{display:grid;gap:2px;font:600 16px/1.35 var(--sans);color:var(--mute)}
+.dc .dc-incl li b{font:800 19px/1.25 var(--sans);color:var(--ink)}
+.dc .dc-incl li.big{background:#FFF6DA;box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.5)}
+.dc .dc-incl li.big svg{color:var(--gold-deep)}
+@media (max-width:620px){.dc .dc-incl{grid-template-columns:minmax(0,1fr)}}
+.dc .dc-you-do{padding:0 clamp(18px,3vw,26px) clamp(20px,3vw,26px);text-align:center;font:700 clamp(18px,2.4vw,21px)/1.4 var(--sans)}
+.dc .dc-you-do b{color:var(--gold-deep)}
+.dc .dc-safe{display:grid;gap:12px}
+.dc .dc-safe li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(240,215,126,.28)}
+.dc .dc-safe .n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F2DC86,#C9A227);color:var(--ink);font:900 26px/1 var(--sans)}
+.dc .dc-safe div{font:600 17px/1.45 var(--sans);color:var(--mute-d)}
+.dc .dc-safe b{display:block;font:800 clamp(20px,3vw,23px)/1.25 var(--sans);color:#fff}
+.dc .qz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dc .qz-chips span{padding:7px 12px;border-radius:99px;background:#FFF0C2;color:var(--gold-deep);font:800 14.5px/1.2 var(--sans)}
+.dc .qz-chips span.k{background:var(--ink);color:var(--gold-hi)}
+/* modulo finale */
+.dc .dc-quiz{position:relative;max-width:620px;margin:0 auto;border-radius:28px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(201,162,39,.55),0 40px 80px -46px rgba(0,0,0,.7);padding:clamp(22px,4vw,32px);display:grid;gap:18px;text-align:left}
+.dc .dc-step{display:grid;gap:16px;min-width:0}
+.dc .dc-step h2{font:800 clamp(26px,4.2vw,32px)/1.15 var(--sans);letter-spacing:-.02em}
+.dc .dc-mini{display:flex;flex-wrap:wrap;gap:8px}
+.dc .dc-mini span{padding:7px 12px;border-radius:99px;background:#FFF0C2;color:var(--gold-deep);font:800 14px/1.2 var(--sans)}
+.dc .dc-mini span.k{background:var(--ink);color:var(--gold-hi)}
+.dc form{display:grid;gap:12px;margin:0;min-width:0}
+.dc .dc-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dc .fd{display:grid;gap:6px;min-width:0}
+.dc .fd>span{font:800 16px/1.2 var(--sans)}
+.dc .in{display:flex;align-items:center;min-height:62px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,background .2s}
+.dc .in:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--gold),0 10px 24px -14px rgba(201,162,39,.7)}
+.dc .in.bad{box-shadow:inset 0 0 0 2px var(--err)}
+.dc .in input{flex:1;min-width:0;width:100%;height:60px;border:0;background:none;outline:none;padding:0 16px;font:700 19px/1 var(--sans);color:var(--ink)}
+.dc .in input::placeholder{color:#A69DAD;font-weight:500}
+.dc .pre{padding-left:16px;font:800 19px/1 var(--sans);color:var(--mute)}
+.dc .pre+input{padding-left:8px}
+.dc .fd small{font:700 14px/1.3 var(--sans);color:var(--err)}
+.dc .dc-go{width:100%;margin-top:4px}
+.dc .dc-priv{font:500 13.5px/1.4 var(--sans);color:var(--mute);text-align:center}
+.dc .dc-done{display:grid;gap:14px;justify-items:center;text-align:center;padding:8px 0 4px}
+.dc .dc-tick{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff}
+.dc .dc-tick svg{width:36px;height:36px;stroke-width:3}
+.dc .dc-done p{font-size:19px;line-height:1.5;color:var(--mute);max-width:24em}
+.dc .dc-done p b{color:var(--ink)}
+.dc .dc-wabtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:18px;background:#25D366;color:#05220F;text-decoration:none;font:800 18px/1 var(--sans)}
+.dc .dc-wabtn svg{width:24px;height:24px;fill:currentColor}
+.dc .dc-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;padding-block:28px 34px;font:600 15px/1.4 var(--sans);color:var(--mute);text-align:center}
+@media (max-width:860px){.dc .dc-foot{padding-bottom:110px}}
+.dc .dc-mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(20,14,25,0),rgba(20,14,25,.96) 32%);transform:translateY(110%);transition:transform .4s var(--ease)}
+.dc .dc-mbar.on{transform:none}
+.dc .dc-mbar .dc-cta{flex:1;min-height:60px;font-size:17px;padding:0 12px}
+.dc .dc-mbar .dc-wa{width:60px;height:60px}
+@media (max-width:860px){.dc .dc-mbar{display:flex}}
+body.dc-form-vis .dc .dc-mbar{transform:translateY(110%)}
+@media (prefers-reduced-motion:reduce){.dc *{animation:none!important;transition:none!important}}
+</style>
+<div class="dc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dc-hex" viewBox="0 0 60 60"><polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M19 42V20l11 14 11-14v22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="dc-wa-i" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.32-1.95 1.37-.5.05-1.13.07-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.17-1.56-1.17-2.98 0-1.42.75-2.11 1.01-2.4.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></symbol>
+  <symbol id="dc-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="dc-dx" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="dc-scudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="dc-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+  <symbol id="dc-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="dc-sito" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M9 7h6M9 10.5h6M9 14h3"/></symbol>
+  <symbol id="dc-ic-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="dc-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="dc-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+</svg>
+
+<p class="dc-topbar">Dicembre · Solo 2 posti · <span style="white-space:nowrap">−50&nbsp;€ per le feste</span></p>
+
+<header class="dc-nav"><div class="dc-wrap dc-nav-in">
+  <a class="dc-logo" href="#dc-top" aria-label="Agenda Martinus, torna all'inizio"><svg aria-hidden="true"><use href="#dc-hex"/></svg>AGENDA MARTINUS</a>
+  <span class="dc-sp"></span>
+  <a class="dc-wa dc-wa-link" href="https://wa.me/393511168052?text=Ciao%21%20Ti%20scrivo%20dal%20sito%3A%20vorrei%20sapere%20se%20la%20mia%20provincia%20%C3%A8%20ancora%20libera." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg aria-hidden="true"><use href="#dc-wa-i"/></svg></a>
+  <a class="dc-cta" href="#dc-form-box" data-qz>Scopri se è libera</a>
+</div></header>
+
+<div id="dc-top">
+
+<div class="dc-hero dc-dark">
+  <div class="dc-wrap dc-hero-in">
+    <p class="dc-pill"><i aria-hidden="true"></i>Dicembre: restano solo 2 posti</p>
+    <h1 class="dc-h1">Sì, la tua provincia è <span>ancora libera!</span></h1>
+    <div class="dc-vid">
+      <div class="dc-sticker" aria-hidden="true"><b>−50&nbsp;€</b><small>per le<br>feste</small></div>
+      <div class="dc-phone">
+        <video id="dc-video" src="/mx/pmu/dic/luca-dicembre.mp4" poster="/mx/pmu/dic/luca-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: come funziona Agenda Martinus"></video>
+        <button class="dc-audio" id="dc-audio" type="button"><svg class="ic" aria-hidden="true"><use href="#dc-vol"/></svg>Tocca per l'audio</button>
+      </div>
+    </div>
+    <div class="dc-hq">
+      <div class="dc-qz" id="dc-qz-top" aria-live="polite">
+      <div class="qz-s1">
+        <div class="qz-chips"><span class="k">−50&nbsp;€ per le feste</span><span>Solo 2 posti</span></div>
+        <p class="qz-t">In che provincia lavori?</p>
+        <label class="fd"><span class="in sel"><select class="qz-prov" aria-label="La tua provincia"><option value="">Scegli la tua provincia</option></select></span><small class="qz-e" hidden>Scegli la tua provincia</small></label>
+        <button class="dc-cta qz-check" type="button">Verifica subito<svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></button>
+      </div>
+      <div class="qz-wait" hidden><span class="qz-spin" aria-hidden="true"></span><span>Controllo <b class="qz-pn"></b>…</span></div>
+      <div class="qz-s2" hidden>
+        <p class="qz-res ok"><span class="qz-ico" aria-hidden="true"><svg class="ic"><use href="#dc-ok"/></svg></span><span><b>Sì, <span class="qz-pn"></span> è libera!</b>Nessuna dermopigmentista di <span class="qz-pn"></span> lavora con noi. Bloccala ora con lo sconto di dicembre.</span></p>
+        <p class="qz-res no" hidden><span class="qz-ico" aria-hidden="true"><svg class="ic"><use href="#dc-pin"/></svg></span><span><b><span class="qz-pn"></span> è già occupata</b>Lascia nome e numero: ti avvisiamo per primi se si libera.</span></p>
+        <form class="qz-form" novalidate>
+          <div class="dc-row2">
+            <label class="fd"><span>Nome</span><span class="in"><input name="nome" type="text" autocomplete="given-name" placeholder="Nome" required></span><small hidden></small></label>
+            <label class="fd"><span>Cognome</span><span class="in"><input name="cognome" type="text" autocomplete="family-name" placeholder="Cognome" required></span><small hidden></small></label>
+          </div>
+          <label class="fd"><span>Telefono</span><span class="in"><span class="pre" aria-hidden="true">+39</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="333 123 4567" required></span><small hidden></small></label>
+          <button class="dc-cta dc-go" type="submit"><span class="qz-go">Blocca la mia provincia</span><svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></button>
+          <p class="dc-priv">Ti chiamiamo gratis, senza impegno. Usiamo il numero solo per questo.</p>
+        </form>
+        <button class="qz-back" type="button">Cambia provincia</button>
+      </div>
+      <div class="qz-s3 dc-done" hidden tabindex="-1">
+        <span class="dc-tick" aria-hidden="true"><svg class="ic"><use href="#dc-ok"/></svg></span>
+        <h2>Fatto, <span class="qz-ok-n">grazie</span>!</h2>
+        <p>Ti chiamiamo noi al più presto dal <b>351 116 8052</b>: salvalo così ci riconosci.</p>
+        <a class="dc-wabtn dc-wa-link" href="https://wa.me/393511168052" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dc-wa-i"/></svg>Scrivici intanto su WhatsApp</a>
+      </div>
+    </div>
+    </div>
+    <p class="dc-hsub"><span style="white-space:nowrap">Dicembre: <b>solo 2 posti</b></span> e <span style="white-space:nowrap"><b>50&nbsp;€ di sconto</b>.</span><br><span style="white-space:nowrap">10–15 clienti nuove al mese,</span> <span style="white-space:nowrap">o <b>non paghi</b>.</span></p>
+    <ul class="dc-ticks"><li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg>Chiamata gratuita</li><li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg>Senza impegno</li><li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg>Una sola professionista per provincia</li></ul>
+  </div>
+</div>
+
+<div class="dc-band dc-cream" id="dc-offerta">
+  <div class="dc-wrap dc-narrow">
+    <div class="dc-head"><p class="dc-eye">L'offerta di dicembre</p><h2 class="dc-h2">Tutto quello che ti serve. <span class="gd">Con 50&nbsp;€ di sconto.</span></h2></div>
+    <div class="dc-deal">
+      <div class="dc-deal-top">
+        <div class="dc-price"><b class="num">−50&nbsp;€</b><span>di sconto per le feste</span></div>
+        <div class="dc-left"><span class="dc-seats" aria-hidden="true"><i></i><i></i></span><span><b>Solo 2 posti</b> fino al 31 dicembre</span></div>
+      </div>
+      <ul class="dc-incl">
+        <li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg><span><b>Il tuo sito</b>fatto da noi, tutto tuo</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg><span><b>I tuoi video</b>pronti da sponsorizzare</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg><span><b>Le sponsorizzate</b>solo alle donne della tua provincia</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#dc-ok"/></svg><span><b>Le richieste sul telefono</b>nome e numero: chiami e fissi</span></li>
+        <li class="big"><svg class="ic" aria-hidden="true"><use href="#dc-scudo"/></svg><span><b>10–15 clienti nuove al mese</b>se non arrivano, non paghi</span></li>
+        <li class="big"><svg class="ic" aria-hidden="true"><use href="#dc-pin"/></svg><span><b>La tua provincia solo per te</b>una sola professionista per provincia</span></li>
+      </ul>
+      <p class="dc-you-do">Tu ci mandi solo le foto dei tuoi lavori. <b>Al resto pensiamo noi.</b></p>
+    </div>
+    <div class="dc-clock" id="dc-clock"><span>L'offerta scade il <b>31 dicembre</b></span><span class="dc-cd" aria-live="off"><span><b class="num" id="dc-d">24</b><small>giorni</small></span><span><b class="num" id="dc-h">04</b><small>ore</small></span><span><b class="num" id="dc-m">15</b><small>min</small></span></span></div>
+    <div class="dc-jan"><svg class="ic" aria-hidden="true"><use href="#dc-cal"/></svg><p>Vuoi partire a gennaio? <b>Blocca ora la tua provincia con 50&nbsp;€ di acconto</b> e lo sconto resta tuo.</p></div>
+    <div class="dc-box"><a class="dc-cta" href="#dc-form-box" data-qz>Blocca la tua provincia<svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></a></div>
+  </div>
+</div>
+
+<div class="dc-band dc-dark">
+  <div class="dc-wrap dc-narrow">
+    <div class="dc-head"><p class="dc-eye">Stai tranquilla</p><h2 class="dc-h2">La tua provincia <span class="g">resta tua</span></h2></div>
+    <ol class="dc-safe">
+      <li><span class="n">1</span><div><b>Controlli se è libera</b>Ti basta un clic, qui sopra o in fondo.</div></li>
+      <li><span class="n">2</span><div><b>La blocchi con lo sconto</b>Da quel momento nessun'altra dermopigmentista della tua provincia può lavorare con noi.</div></li>
+      <li><span class="n">3</span><div><b>Le clienti arrivano a te</b>10–15 al mese. Se non arrivano, non paghi.</div></li>
+    </ol>
+  </div>
+</div>
+
+<div class="dc-band dc-cream">
+  <div class="dc-wrap dc-narrow" style="text-align:center">
+    <a class="dc-greview" href="#dc-form-box" data-qz aria-label="Le nostre recensioni su Google"><span class="gl" aria-hidden="true"><i style="color:#4285F4">G</i><i style="color:#EA4335">o</i><i style="color:#FBBC05">o</i><i style="color:#4285F4">g</i><i style="color:#34A853">l</i><i style="color:#EA4335">e</i></span><span class="st" aria-hidden="true">★★★★★</span><span><b>+30</b> recensioni</span></a>
+    <figure class="dc-testi">
+      <span class="t-st" aria-label="5 stelle">★★★★★</span>
+      <blockquote>«In sole tre settimane ho fatto <b>15 consulenze</b>, e <b>12 sono diventate clienti</b> con l'acconto pagato.»</blockquote>
+      <figcaption><img src="/mx/pmu/sab/sabrina-cut2.webp" alt="Sabrina Lovisolo" width="200" height="200" loading="lazy"><span><b>Sabrina Lovisolo</b>Dermopigmentista da 12 anni · <i>cliente verificata</i></span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="dc-band">
+  <div class="dc-wrap dc-narrow">
+    <div class="dc-head"><p class="dc-eye">Domande</p><h2 class="dc-h2">Sull'offerta</h2></div>
+    <div class="dc-qs">
+      <details><summary>Come faccio a sapere che è libera?</summary><p>Scegli la tua provincia nel quiz: te lo dice subito. Poi ti chiamiamo e te lo confermiamo.</p></details>
+      <details><summary>Fino a quando vale lo sconto?</summary><p>Fino al 31 dicembre, e solo per 2 dermopigmentiste. Dopo il prezzo torna quello di sempre.</p></details>
+      <details><summary>E se voglio partire a gennaio?</summary><p>Blocchi ora la tua provincia con 50&nbsp;€ di acconto: parti con l'anno nuovo e lo sconto resta tuo.</p></details>
+      <details><summary>E se le clienti non arrivano?</summary><p>Non paghi. Ti garantiamo 10–15 clienti nuove al mese.</p></details>
+      <details><summary>Devo saper usare il computer?</summary><p>No. Ci mandi le foto dal telefono e fai tutto da lì.</p></details>
+    </div>
+  </div>
+</div>
+
+<div class="dc-band dc-dark" id="dc-form-box">
+  <div class="dc-wrap dc-narrow">
+    <div class="dc-head"><p class="dc-eye">Solo 2 posti a dicembre</p><h2 class="dc-h2">Blocca la tua provincia <span class="g">con 50&nbsp;€ di sconto</span></h2></div>
+    <div class="dc-qbox">
+      <div class="dc-qz" id="dc-qz-fin" aria-live="polite">
+      <div class="qz-s1">
+        <div class="qz-chips"><span class="k">−50&nbsp;€ per le feste</span><span>Solo 2 posti</span></div>
+        <p class="qz-t">In che provincia lavori?</p>
+        <label class="fd"><span class="in sel"><select class="qz-prov" aria-label="La tua provincia"><option value="">Scegli la tua provincia</option></select></span><small class="qz-e" hidden>Scegli la tua provincia</small></label>
+        <button class="dc-cta qz-check" type="button">Verifica subito<svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></button>
+      </div>
+      <div class="qz-wait" hidden><span class="qz-spin" aria-hidden="true"></span><span>Controllo <b class="qz-pn"></b>…</span></div>
+      <div class="qz-s2" hidden>
+        <p class="qz-res ok"><span class="qz-ico" aria-hidden="true"><svg class="ic"><use href="#dc-ok"/></svg></span><span><b>Sì, <span class="qz-pn"></span> è libera!</b>Nessuna dermopigmentista di <span class="qz-pn"></span> lavora con noi. Bloccala ora con lo sconto di dicembre.</span></p>
+        <p class="qz-res no" hidden><span class="qz-ico" aria-hidden="true"><svg class="ic"><use href="#dc-pin"/></svg></span><span><b><span class="qz-pn"></span> è già occupata</b>Lascia nome e numero: ti avvisiamo per primi se si libera.</span></p>
+        <form class="qz-form" novalidate>
+          <div class="dc-row2">
+            <label class="fd"><span>Nome</span><span class="in"><input name="nome" type="text" autocomplete="given-name" placeholder="Nome" required></span><small hidden></small></label>
+            <label class="fd"><span>Cognome</span><span class="in"><input name="cognome" type="text" autocomplete="family-name" placeholder="Cognome" required></span><small hidden></small></label>
+          </div>
+          <label class="fd"><span>Telefono</span><span class="in"><span class="pre" aria-hidden="true">+39</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="333 123 4567" required></span><small hidden></small></label>
+          <button class="dc-cta dc-go" type="submit"><span class="qz-go">Blocca la mia provincia</span><svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></button>
+          <p class="dc-priv">Ti chiamiamo gratis, senza impegno. Usiamo il numero solo per questo.</p>
+        </form>
+        <button class="qz-back" type="button">Cambia provincia</button>
+      </div>
+      <div class="qz-s3 dc-done" hidden tabindex="-1">
+        <span class="dc-tick" aria-hidden="true"><svg class="ic"><use href="#dc-ok"/></svg></span>
+        <h2>Fatto, <span class="qz-ok-n">grazie</span>!</h2>
+        <p>Ti chiamiamo noi al più presto dal <b>351 116 8052</b>: salvalo così ci riconosci.</p>
+        <a class="dc-wabtn dc-wa-link" href="https://wa.me/393511168052" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dc-wa-i"/></svg>Scrivici intanto su WhatsApp</a>
+      </div>
+    </div>
+    </div>
+    <div class="dc-alt"><span>oppure</span><a class="dc-wa-link" href="https://wa.me/393511168052?text=Ciao%21%20Ti%20scrivo%20dal%20sito%3A%20vorrei%20sapere%20se%20la%20mia%20provincia%20%C3%A8%20ancora%20libera." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dc-wa-i"/></svg>Scrivici su WhatsApp</a></div>
+    <ul class="dc-ticks" style="margin-top:22px"><li><svg class="ic" aria-hidden="true"><use href="#dc-scudo"/></svg>10–15 clienti o non paghi</li><li><svg class="ic" aria-hidden="true"><use href="#dc-pin"/></svg>Una sola professionista per provincia</li></ul>
+  </div>
+</div>
+
+<div class="dc-wrap dc-foot"><span>© 2026 Martinus Agency · Sito, pubblicità e agenda per chi fa trucco permanente</span><span>Privacy · support@martinusagency.com</span></div>
+
+</div>
+
+<div class="dc-mbar" id="dc-mbar">
+  <a class="dc-cta" href="#dc-form-box" data-qz>Scopri se è libera</a>
+  <a class="dc-wa dc-wa-link" href="https://wa.me/393511168052?text=Ciao%21%20Ti%20scrivo%20dal%20sito%3A%20vorrei%20sapere%20se%20la%20mia%20provincia%20%C3%A8%20ancora%20libera." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg aria-hidden="true"><use href="#dc-wa-i"/></svg></a>
+</div>
+</div>
+<button type="button" id="dc-open" data-lead hidden></button>
