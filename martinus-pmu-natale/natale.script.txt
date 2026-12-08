@@ -1,0 +1,77 @@
+/* landing /natale: video in alto, conto alla rovescia, quiz "la tua provincia è libera?": il modulo del quiz passa i dati al modulo del popup (#ld-form) che li manda al gestionale con il pixel */
+(function(){
+  var d=document,$=function(s){return d.querySelector(s)};
+  var root=$('.dc');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+  var L=$('#ld-form'),ldOk=$('#ld-ok'),WA='393511168052';
+  var F=function(id){return $('#dc-'+id)};
+
+  /* video: parte muto, al tocco riparte dall'inizio con l'audio */
+  var vid=$('#dc-video'),ab=$('#dc-audio'),utente=false;
+  if(vid){
+    if(ab)ab.addEventListener('click',function(){vid.muted=false;vid.currentTime=0;var p=vid.play();if(p&&p.catch)p.catch(function(){});utente=true;ab.hidden=true});
+    vid.addEventListener('click',function(){if(vid.muted&&ab){ab.click();return}if(vid.paused)vid.play();else vid.pause()});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!utente||!vid.ended){var p=vid.play();if(p&&p.catch)p.catch(function(){})}}else if(!vid.paused)vid.pause()})},{threshold:.25}).observe(vid);
+  }
+
+  /* conto alla rovescia vero fino al 31 dicembre (in tutte le parti della pagina) */
+  var fine=new Date('2026-12-31T23:59:59+01:00').getTime();
+  function due(n){return (n<10?'0':'')+n}
+  function put(c,v){d.querySelectorAll('.'+c).forEach(function(x){x.textContent=v})}
+  function tic(){var ms=fine-Date.now();if(ms<=0){var c=$('#dc-clock');if(c)c.hidden=true;var t=$('#dc-tb .tb-cd');if(t)t.hidden=true;return}
+    var m=Math.floor(ms/60000),g=Math.floor(m/1440),o=Math.floor(m%1440/60);
+    put('cd-d',g);put('cd-h',due(o));put('cd-m',due(m%60))}
+  tic();setInterval(tic,20000);
+
+  /* quiz: scegli la provincia -> risultato -> nome e numero -> modulo del popup (#ld-form) che manda al gestionale con il pixel */
+  var PROV=['Agrigento','Alessandria','Ancona','Aosta','Arezzo','Ascoli Piceno','Asti','Avellino','Bari','Barletta-Andria-Trani','Belluno','Benevento','Bergamo','Biella','Bologna','Bolzano','Brescia','Brindisi','Cagliari','Caltanissetta','Campobasso','Caserta','Catania','Catanzaro','Chieti','Como','Cosenza','Cremona','Crotone','Cuneo','Enna','Fermo','Ferrara','Firenze','Foggia','Forlì-Cesena','Frosinone','Gallura Nord-Est Sardegna','Genova','Gorizia','Grosseto','Imperia','Isernia','L\'Aquila','La Spezia','Latina','Lecce','Lecco','Livorno','Lodi','Lucca','Macerata','Mantova','Massa-Carrara','Matera','Medio Campidano','Messina','Milano','Modena','Monza e Brianza','Napoli','Novara','Nuoro','Ogliastra','Oristano','Padova','Palermo','Parma','Pavia','Perugia','Pesaro e Urbino','Pescara','Piacenza','Pisa','Pistoia','Pordenone','Potenza','Prato','Ragusa','Ravenna','Reggio Calabria','Reggio Emilia','Rieti','Rimini','Roma','Rovigo','Salerno','Sassari','Savona','Siena','Siracusa','Sondrio','Sulcis Iglesiente','Taranto','Teramo','Terni','Torino','Trapani','Trento','Treviso','Trieste','Udine','Varese','Venezia','Verbano-Cusio-Ossola','Vercelli','Verona','Vibo Valentia','Vicenza','Viterbo','Svizzera (Canton Ticino)'];
+  /* province dove seguiamo già una dermopigmentista: qui il quiz dice la verità ("già occupata") */
+  var OCCUPATE=['Asti','Pisa','Torino','Palermo','Salerno'];
+  var attivo=null;
+  function msgWa(n,pv){return 'https://wa.me/'+WA+'?text='+encodeURIComponent((n?'Ciao! Sono '+n+', ti scrivo dal sito':'Ciao! Ti scrivo dal sito')+': vorrei sapere se la provincia di '+(pv||'…')+' è ancora libera.')}
+  d.querySelectorAll('.dc-qz').forEach(function(qz){
+    var g=function(s){return qz.querySelector(s)},all=function(s){return qz.querySelectorAll(s)};
+    var sel=g('.qz-prov'),s1=g('.qz-s1'),w=g('.qz-wait'),s2=g('.qz-s2'),s3=g('.qz-s3'),f=g('.qz-form'),pv='',occ=false;
+    PROV.forEach(function(n){var o=d.createElement('option');o.value=o.textContent=n;sel.appendChild(o)});
+    sel.classList.add('vuoto');
+    sel.addEventListener('change',function(){sel.classList.toggle('vuoto',!sel.value);g('.qz-e').hidden=true;sel.closest('.in').classList.remove('bad')});
+    g('.qz-check').addEventListener('click',function(){
+      pv=sel.value;if(!pv){sel.closest('.in').classList.add('bad');g('.qz-e').hidden=false;sel.focus();return}
+      occ=OCCUPATE.indexOf(pv)>-1;all('.qz-pn').forEach(function(x){x.textContent=pv});
+      s1.hidden=true;w.hidden=false;
+      setTimeout(function(){w.hidden=true;s2.hidden=false;g('.qz-res.ok').hidden=occ;g('.qz-res.no').hidden=!occ;
+        g('.qz-go').textContent=occ?'Avvisami se si libera':'Blocca '+pv+' con −50 €';
+        try{f.elements.nome.focus({preventScroll:true})}catch(x){}
+        var r=qz.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)qz.scrollIntoView({behavior:'smooth',block:'start'})},900)});
+    g('.qz-back').addEventListener('click',function(){s2.hidden=true;s1.hidden=false;sel.focus()});
+    var visto=false;
+    f.addEventListener('focusin',function(){if(visto||!L)return;visto=true;try{L.elements.nome.dispatchEvent(new FocusEvent('focusin',{bubbles:true}))}catch(x){}});
+    f.addEventListener('input',function(e){var x=e.target.closest('.in');if(x)x.classList.remove('bad');var sm=e.target.closest('.fd').querySelector('small');if(sm)sm.hidden=true});
+    function err(n,msg){var i=f.elements[n];i.closest('.in').classList.add('bad');var sm=i.closest('.fd').querySelector('small');sm.textContent=msg;sm.hidden=false;return i}
+    f.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();var bad=[];
+      var v=function(n){return (f.elements[n].value||'').trim()};
+      if(v('nome').length<2)bad.push(err('nome','Scrivi il tuo nome'));
+      if(v('cognome').length<2)bad.push(err('cognome','Scrivi il tuo cognome'));
+      if(!/^\d{9,11}$/.test(v('telefono').replace(/[\s.\-]/g,'').replace(/^(?:\+39|0039)/,'')))bad.push(err('telefono','Scrivi un numero di telefono valido'));
+      if(bad.length){bad[0].focus();return}
+      var nome=[v('nome'),v('cognome')].join(' ');all('.dc-wa-link').forEach(function(a){a.href=msgWa(nome,pv)});
+      g('.qz-ok-n').textContent=v('nome');
+      if(!L)return;attivo=qz;
+      L.elements.nome.value=v('nome');L.elements.cognome.value=v('cognome');L.elements.telefono.value=v('telefono');
+      if(L.elements.interesse)L.elements.interesse.value='Consulenza gratuita (call) · Provincia: '+pv+(occ?' (già occupata: lista d\'attesa)':'')+' · Offerta Natale (/natale)';
+      try{L.elements.nome.dispatchEvent(new Event('input',{bubbles:true}))}catch(x){}
+      var o=$('#dc-open');if(o)o.click();
+      if(L.requestSubmit)L.requestSubmit();else L.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});
+  });
+  if(ldOk&&'MutationObserver' in window)new MutationObserver(function(){if(!ldOk.hidden&&attivo){attivo.querySelector('.qz-s2').hidden=true;attivo.querySelector('.qz-s3').hidden=false}}).observe(ldOk,{attributes:true,attributeFilter:['hidden']});
+
+  /* i pulsanti della pagina portano al quiz in fondo */
+  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-qz]');if(!a)return;e.preventDefault();
+    var box=$('#dc-qz-fin');box.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){var s=box.querySelector('.qz-prov');if(s&&!box.querySelector('.qz-s1').hidden)try{s.focus({preventScroll:true})}catch(x){}},650)});
+
+  /* barra in basso da telefono */
+  var mbar=$('#dc-mbar'),box=$('#dc-form-box');
+  function vicino(){if(!box)return false;var r=box.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>innerHeight*.2}
+  function onScroll(){if(mbar)mbar.classList.toggle('on',scrollY>innerHeight*.7);d.body.classList.toggle('dc-form-vis',vicino())}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
