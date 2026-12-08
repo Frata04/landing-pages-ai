@@ -326,7 +326,7 @@ body.dc-form-vis .dc .dc-mbar{transform:translateY(110%)}
         <p class="qz-t">Controlla se la tua provincia è libera:</p>
         <label class="fd"><span class="in sel"><select class="qz-prov" aria-label="La tua provincia"><option value="">Scegli la tua provincia</option></select></span><small class="qz-e" hidden>Scegli la tua provincia</small></label>
         <button class="dc-cta qz-check" type="button">Verifica subito<svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></button>
-        <p class="qz-note"><svg class="ic" aria-hidden="true"><use href="#dc-gift"/></svg><span><b>Sconto di 50&nbsp;€</b> se inizi prima dell'anno nuovo</span></p>
+        <p class="qz-note"><svg class="ic" aria-hidden="true"><use href="#dc-gift"/></svg><span><b>Sconto di 50&nbsp;€</b> se la blocchi prima dell'anno nuovo</span></p>
       </div>
       <div class="qz-wait" hidden><span class="qz-spin" aria-hidden="true"></span><span>Controllo <b class="qz-pn"></b>…</span></div>
       <div class="qz-s2" hidden>
@@ -419,7 +419,7 @@ body.dc-form-vis .dc .dc-mbar{transform:translateY(110%)}
   <div class="dc-wrap dc-narrow">
     <div class="dc-head"><p class="dc-eye">Domande</p><h2 class="dc-h2">Sull'offerta</h2></div>
     <div class="dc-qs">
-      <details><summary>Fino a quando vale lo sconto?</summary><p>Fino al 31 dicembre, e solo per 2 dermopigmentiste. Dopo il prezzo torna quello di sempre.</p></details>
+      <details><summary>Fino a quando vale lo sconto?</summary><p>Vale se blocchi la tua provincia entro il 31 dicembre, e solo per 2 dermopigmentiste. Dopo il prezzo torna quello di sempre.</p></details>
       <details><summary>E se voglio partire a gennaio?</summary><p>Blocchi ora la tua provincia con 50&nbsp;€ di acconto: parti con l'anno nuovo e lo sconto resta tuo.</p></details>
       <details><summary>E se le clienti non arrivano?</summary><p>Non paghi. Ti garantiamo 10–15 clienti nuove al mese.</p></details>
     </div>
@@ -435,7 +435,7 @@ body.dc-form-vis .dc .dc-mbar{transform:translateY(110%)}
         <p class="qz-t">In che provincia lavori?</p>
         <label class="fd"><span class="in sel"><select class="qz-prov" aria-label="La tua provincia"><option value="">Scegli la tua provincia</option></select></span><small class="qz-e" hidden>Scegli la tua provincia</small></label>
         <button class="dc-cta qz-check" type="button">Verifica subito<svg class="ic" aria-hidden="true"><use href="#dc-dx"/></svg></button>
-        <p class="qz-note"><svg class="ic" aria-hidden="true"><use href="#dc-gift"/></svg><span><b>Sconto di 50&nbsp;€</b> se inizi prima dell'anno nuovo</span></p>
+        <p class="qz-note"><svg class="ic" aria-hidden="true"><use href="#dc-gift"/></svg><span><b>Sconto di 50&nbsp;€</b> se la blocchi prima dell'anno nuovo</span></p>
       </div>
       <div class="qz-wait" hidden><span class="qz-spin" aria-hidden="true"></span><span>Controllo <b class="qz-pn"></b>…</span></div>
       <div class="qz-s2" hidden>
