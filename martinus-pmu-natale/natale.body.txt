@@ -244,6 +244,8 @@
 .dc .qz-note b{color:var(--gold-deep)}
 .dc .qz-res strong{color:var(--err);font-weight:900}
 @media (max-width:860px){.dc .dc-hero{padding-top:30px}.dc .dc-hero-in{row-gap:24px}}
+.dc .dc-h1{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media (min-width:861px){.dc .dc-h1{font-size:clamp(40px,4.7vw,68px)}}
 /* nastro che scorre */
 .dc .dc-tick-band{overflow:hidden;background:linear-gradient(90deg,#8A6A0A,#C9A227,#8A6A0A);color:var(--ink);padding:13px 0}
 .dc .dc-tick-run{display:flex;width:max-content;gap:18px;align-items:center;animation:dc-run 22s linear infinite;font:800 17px/1 var(--sans);white-space:nowrap}
