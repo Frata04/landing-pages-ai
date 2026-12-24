@@ -383,7 +383,7 @@ h1,h2,h3{color:var(--choc)}
 <script>
 (function(){
   function track(ev,p){try{if(window.fbq)fbq('track',ev,p||{});if(window.gtag)gtag('event',ev,p||{})}catch(e){}}
-  track('ViewContent',{content_name:'Landing sopracciglia'});
+  track('ViewContent',{content_name:'Landing sopracciglia nuove'});
   /* carosello */
   var track_=document.getElementById('track'),n=track_.children.length,cur=0,dots=document.getElementById('dots');
   for(var i=0;i<n;i++)dots.appendChild(document.createElement('i'));
@@ -431,7 +431,7 @@ h1,h2,h3{color:var(--choc)}
     if(bad){err.textContent='Controlla i campi in rosso: servono nome, cognome e un cellulare valido.';bad.focus();return}
     var t=tel.value.replace(/[^\d+]/g,'');
     var payload={nome:nome.value.trim()+' '+cog.value.trim(),cognome:cog.value.trim(),telefono:(t.startsWith('+')||t.startsWith('00'))?t:'+39'+t,
-      interesse:'Sopracciglia nuove — Oggi: '+val('problema')+' — Effetto: '+val('tipo'),website:f.website.value||'',privacy:'si',pagina:'sopracciglia'};
+      interesse:'Sopracciglia nuove — Oggi: '+val('problema')+' — Effetto: '+val('tipo'),website:f.website.value||'',privacy:'si',pagina:'sopracciglia-nuove'};
     send.disabled=true;send.textContent='Invio…';
     try{
       if(!PREVIEW){if(!window.Martinus||!window.Martinus.invia)throw new Error('offline');await window.Martinus.invia(payload)}
